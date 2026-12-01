@@ -11,7 +11,6 @@ import {
 import { PAGE_SEO, PAGE_KEYWORDS } from "../constants/seo";
 import Seo from "../components/Seo";
 import InlineBookingSection from "../components/InlineBookingSection";
-import PatientReviewsSection from "../components/PatientReviewsSection";
 import DentalSymptomGuide from "../components/DentalSymptomGuide";
 import ClinicLocationMap from "../components/ClinicLocationMap";
 import FaqAccordion from "../components/FaqAccordion";
@@ -37,7 +36,7 @@ const scrollToBooking = (serviceId = null, serviceTitle = "") => {
   if (typeof window !== "undefined") {
     if (serviceId || serviceTitle) {
       window.dispatchEvent(
-        new CustomEvent("medinson-prefill-booking", {
+        new CustomEvent("futib-prefill-booking", {
           detail: {
             service: serviceId || undefined,
             note: serviceTitle || undefined,
@@ -565,10 +564,10 @@ const ServicesOverview = () => {
           className="self-stretch sm:self-auto w-full sm:w-auto px-4 sm:px-5 py-2.5 rounded-xl bg-[#f2f6fa] hover:bg-[#132e53] text-[#132e53] hover:text-white border border-[#d5e0ec] text-xs sm:text-sm font-semibold transition-colors inline-block text-center"
         >
           {lang === "uz"
-            ? "Barcha xizmatlar va narxlar →"
+            ? "Barcha xizmatlar va materiallar →"
             : lang === "ru"
-            ? "Все услуги и калькулятор →"
-            : "All services & calculator →"}
+            ? "Все услуги и материалы →"
+            : "All dental services →"}
         </Link>
       </div>
 
@@ -787,7 +786,7 @@ const DoctorBioSpotlight = () => {
 /* ═══════════════════════════════════════════════════════════════════
    MAIN HOME COMPONENT
    ═══════════════════════════════════════════════════════════════════ */
-const Home = ({ onOpenBooking }) => {
+const Home = () => {
   const { lang } = useLanguage();
   const seo = PAGE_SEO.home[lang] || PAGE_SEO.home.uz;
   const faqSchema = buildFaqSchema(FAQ_ITEMS, lang);
@@ -803,12 +802,11 @@ const Home = ({ onOpenBooking }) => {
       <HeroSection />
       <ClinicalPillars />
       <ServicesOverview />
-      <DentalSymptomGuide onOpenBooking={onOpenBooking} />
+      <DentalSymptomGuide />
       <DoctorBioSpotlight />
       <div className="py-6">
         <InlineBookingSection sectionId="booking" />
       </div>
-      <PatientReviewsSection />
       <FaqAccordion />
       <ClinicLocationMap />
     </div>

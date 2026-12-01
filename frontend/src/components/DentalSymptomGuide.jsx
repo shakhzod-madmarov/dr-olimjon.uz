@@ -166,7 +166,7 @@ const SYMPTOMS_DATA = [
   },
 ];
 
-export default function DentalSymptomGuide({ onOpenBooking }) {
+export default function DentalSymptomGuide() {
   const { lang } = useLanguage();
   const to = useLocalizedPath();
 
@@ -287,15 +287,12 @@ export default function DentalSymptomGuide({ onOpenBooking }) {
                 >
                   {labels.learnMore}
                 </Link>
-                {onOpenBooking && (
-                  <button
-                    type="button"
-                    onClick={() => onOpenBooking(item.serviceSlug)}
-                    className="px-3 py-1.5 rounded-lg bg-[#132e53] hover:bg-[#285983] text-white text-xs font-semibold transition-colors cursor-pointer"
-                  >
-                    {labels.bookConsultation}
-                  </button>
-                )}
+                <Link
+                  to={`${to("/booking")}?service=${item.serviceSlug}`}
+                  className="px-3 py-1.5 rounded-lg bg-[#132e53] hover:bg-[#285983] text-white text-xs font-semibold transition-colors inline-block text-center"
+                >
+                  {labels.bookConsultation}
+                </Link>
               </div>
             </div>
           );
@@ -327,6 +324,16 @@ export default function DentalSymptomGuide({ onOpenBooking }) {
             <IconPhone className="w-4 h-4 text-[#132e53]" />
             <span>{DOCTOR_INFO.phone}</span>
           </a>
+          <Link
+            to={`${to("/booking")}?service=tish-davolash`}
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#285983] hover:bg-[#326c9c] text-white font-semibold text-xs transition-colors border border-white/15 text-center"
+          >
+            {lang === "uz"
+              ? "Onlayn vaqt band qilish →"
+              : lang === "ru"
+              ? "Записаться онлайн →"
+              : "Book morning slot →"}
+          </Link>
         </div>
       </div>
     </section>

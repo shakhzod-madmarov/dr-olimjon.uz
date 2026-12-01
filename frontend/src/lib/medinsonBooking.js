@@ -1,17 +1,17 @@
 /**
- * medinsonBooking.js
+ * medinsonBooking.js (FuTib Stomatolog Relay Client)
  * ==================
- * Drop-in API client for the MedInson Stomatolog Relay Server (`https://dentist-medinson-license.uz`).
+ * Drop-in API client for the FuTib Stomatolog Relay Server (`https://dentist-medinson-license.uz`).
  *
  * Configured for:
  *  - Clinic: Sevdo Denta
  *  - Doctor: Olimjon Murzajanov
- *  - Site ID: ejqm8bufs5
+ *  - Site ID: xbe7rxm4jv
  *
  * Handles:
  *  - Fetching live availability + dentist profile (Endpoint A: GET /api/public/booking/availability)
- *  - Automatic 10-day working-hours schedule fallback when the desktop app
- *    has not yet published its first slot batch
+ *  - Automatic 10-day working-hours schedule fallback respecting slotMinutes (default 30 min)
+ *    when the desktop app has not yet published its first slot batch
  *  - E2E browser-side encryption of patient PII via WebCrypto RSA-OAEP-256 + AES-256-GCM
  *  - Generating 24-byte random hex linkToken & linkTokenHash = SHA-256(linkToken)
  *  - Submitting the booking request (Endpoint B: POST /api/public/booking/request)
@@ -19,14 +19,16 @@
  */
 
 const DEFAULT_API_URL =
-  (typeof import.meta !== "undefined" && import.meta.env?.VITE_MEDINSON_API_URL) ||
+  (typeof import.meta !== "undefined" &&
+    (import.meta.env?.VITE_FUTIB_API_URL || import.meta.env?.VITE_MEDINSON_API_URL)) ||
   "https://dentist-medinson-license.uz";
 
 const DEFAULT_SITE_ID =
-  (typeof import.meta !== "undefined" && import.meta.env?.VITE_MEDINSON_SITE_ID) ||
-  "ejqm8bufs5";
+  (typeof import.meta !== "undefined" &&
+    (import.meta.env?.VITE_FUTIB_SITE_ID || import.meta.env?.VITE_MEDINSON_SITE_ID)) ||
+  "xbe7rxm4jv";
 
-const LOCAL_BOOKED_STORAGE_KEY = "medinson_booked_slots_ejqm8bufs5_v1";
+const LOCAL_BOOKED_STORAGE_KEY = `futib_booked_slots_${DEFAULT_SITE_ID}_v1`;
 
 /* ── Internal helpers ─────────────────────────────────────────────────────── */
 
@@ -99,10 +101,14 @@ export const buildWorkingHoursSchedule = (data = {}, daysCount = 10) => {
   const startStr = data?.dentist?.workingHours?.start || "08:00";
   const endStr = data?.dentist?.workingHours?.end || "18:00";
 
-  const [startH] = startStr.split(":").map(Number);
-  const [endH] = endStr.split(":").map(Number);
-  const safeStartH = Number.isFinite(startH) ? startH : 8;
-  const safeEndH = Number.isFinite(endH) && endH > safeStartH ? endH : 18;
+  const [startH, startM] = startStr.split(":").map(Number);
+  const [endH, endM] = endStr.split(":").map(Number);
+  const safeStartMin = (Number.isFinite(startH) ? startH : 8) * 60 + (Number.isFinite(startM) ? startM : 0);
+  const rawEndMin = (Number.isFinite(endH) ? endH : 18) * 60 + (Number.isFinite(endM) ? endM : 0);
+  const safeEndMin = rawEndMin > safeStartMin ? rawEndMin : 18 * 60;
+
+  const rawStep = Number(data?.slotMinutes);
+  const slotStep = Number.isFinite(rawStep) && rawStep >= 15 && rawStep <= 120 ? rawStep : 30;
 
   const bookedSet = readLocalBookedSet();
   const now = new Date();
@@ -121,10 +127,10 @@ export const buildWorkingHoursSchedule = (data = {}, daysCount = 10) => {
     const ymd = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
     const times = [];
 
-    for (let h = safeStartH; h < safeEndH; h += 1) {
-      if (h === 12) continue; // Lunch break 12:00–13:00
-      const time = `${pad2(h)}:00`;
-      if (ymd === todayYmd && h * 60 <= currentMinutes) continue;
+    for (let m = safeStartMin; m < safeEndMin; m += slotStep) {
+      if (m >= 12 * 60 && m < 13 * 60) continue; // Lunch break 12:00–13:00
+      const time = `${pad2(Math.floor(m / 60))}:${pad2(m % 60)}`;
+      if (ymd === todayYmd && m <= currentMinutes) continue;
       if (bookedSet.has(`${ymd}_${time}`)) continue;
       times.push(time);
     }
@@ -213,19 +219,20 @@ export async function fetchDentistAvailability({
         name: "Sevdo Denta",
         dentist: "Olimjon Murzajanov",
         phone: "+998940010156",
-        address: "Eski Shahar, Old city",
+        address: "Eski shahar, Old Town City Turar majmuasi",
         city: "Andijon",
       },
       dentist: {
         name: "Olimjon Murzajanov",
         clinicName: "Sevdo Denta",
         phone: "+998940010156",
-        address: "Eski Shahar, Old city",
+        address: "Eski shahar, Old Town City Turar majmuasi",
         city: "Andijon",
         workingDays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
         workingHours: { start: "08:00", end: "18:00" },
         botUsername: null,
       },
+      slotMinutes: 30,
       botUsername: null,
       days: [],
       stale: true,

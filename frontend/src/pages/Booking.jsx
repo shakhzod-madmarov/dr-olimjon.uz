@@ -23,8 +23,8 @@ const T = {
     onlineHours: "Onlayn qabul: Dushanba – Shanba, 08:00 – 18:00",
     lunch: "Tushlik: 12:00 – 13:00",
     sunday: "Yakshanba: oldindan yozilish bo'yicha",
-    note: "Barcha ma'lumotlar to'g'ridan-to'g'ri shifokorning MedInson qabul taqvimiga yetkaziladi.",
-    badge: "Dr. Olimjon Murzajanov · MedInson Qabul",
+    note: "Barcha ma'lumotlar to'g'ridan-to'g'ri shifokorning FuTib qabul taqvimiga yetkaziladi.",
+    badge: "Dr. Olimjon Murzajanov · FuTib Qabul",
   },
   ru: {
     seoTitle: "Онлайн Запись | Д-р Олимжон Мурзажанов — Клиника Sevdo Denta Андижан",
@@ -42,8 +42,8 @@ const T = {
     onlineHours: "Онлайн приём: Понедельник – Суббота, 08:00 – 18:00",
     lunch: "Обед: 12:00 – 13:00",
     sunday: "Воскресенье: по предварительной записи",
-    note: "Все данные передаются напрямую в календарь приёма MedInson.",
-    badge: "Д-р Олимжон Мурзажанов · Приём MedInson",
+    note: "Все данные передаются напрямую в календарь приёма FuTib.",
+    badge: "Д-р Олимжон Мурзажанов · Приём FuTib",
   },
   en: {
     seoTitle: "Book Online Appointment | Dr. Olimjon Murzajanov — Sevdo Denta Andijan",
@@ -61,8 +61,8 @@ const T = {
     onlineHours: "Online booking: Monday – Saturday, 08:00 – 18:00",
     lunch: "Lunch break: 12:00 – 13:00",
     sunday: "Sunday: by prior arrangement",
-    note: "Your appointment details are delivered directly to Dr. Olimjon's MedInson calendar.",
-    badge: "Dr. Olimjon Murzajanov · MedInson Booking",
+    note: "Your appointment details are delivered directly to Dr. Olimjon's FuTib calendar.",
+    badge: "Dr. Olimjon Murzajanov · FuTib Booking",
   },
 };
 
@@ -173,8 +173,9 @@ const Booking = () => {
         </div>
       </article>
 
-      {/* 2. Live MedInson Inline Booking Section */}
+      {/* 2. Live FuTib Inline Booking Section */}
       <InlineBookingSection
+        key={initialService || "default"}
         initialService={initialService}
         initialNote={initialNote}
         sectionId="booking"

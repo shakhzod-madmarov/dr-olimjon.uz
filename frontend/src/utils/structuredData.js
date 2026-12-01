@@ -177,8 +177,8 @@ export const buildMedicalProcedureSchema = (service, lang = "uz", breadcrumbs = 
     "reviewedBy": {
       "@id": `${SITE_ORIGIN}/#doctor`,
     },
-    "lastReviewed": "2026-11-26",
-    "dateModified": "2026-11-26",
+    "lastReviewed": "2026-12-01",
+    "dateModified": "2026-12-01",
     "speakable": {
       "@type": "SpeakableSpecification",
       "cssSelector": ["h1", "[data-aeo-summary]"],

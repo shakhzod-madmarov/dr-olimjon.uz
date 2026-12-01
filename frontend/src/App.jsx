@@ -16,8 +16,6 @@ import Booking from "./pages/Booking";
 import StickersShowcase from "./pages/StickersShowcase";
 import NotFound from "./pages/NotFound";
 import FloatingActionHub from "./components/FloatingActionHub";
-import { useBooking } from "./context/BookingContext";
-import { BookingProvider } from "./context/BookingProvider";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useLanguage } from "./context/LanguageContext";
@@ -65,7 +63,6 @@ const LangSync = () => {
 };
 
 const AppShell = () => {
-  const { openBooking } = useBooking();
   const { lang } = useLanguage();
 
   const skipLabel = {
@@ -93,7 +90,7 @@ const AppShell = () => {
         toastStyle={{ background: "#132e53", borderLeft: "4px solid #285983" }}
       />
 
-      <Nav onOpenBooking={() => openBooking()} />
+      <Nav />
 
       <main id="main-content" className="flex-grow w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-20 sm:pt-24">
         <Routes>
@@ -103,9 +100,9 @@ const AppShell = () => {
             const at = (path) =>
               code === DEFAULT_LANG ? path : `/${code}${path === "/" ? "" : path}`;
             return [
-              <Route key={`${code}-home`}       path={at("/")}                    element={<Home onOpenBooking={openBooking} />} />,
-              <Route key={`${code}-about`}      path={at("/about")}               element={<About onOpenBooking={openBooking} />} />,
-              <Route key={`${code}-services`}   path={at("/services")}            element={<Services onOpenBooking={openBooking} />} />,
+              <Route key={`${code}-home`}       path={at("/")}                    element={<Home />} />,
+              <Route key={`${code}-about`}      path={at("/about")}               element={<About />} />,
+              <Route key={`${code}-services`}   path={at("/services")}            element={<Services />} />,
               <Route key={`${code}-detail`}     path={at("/services/:serviceId")} element={<ServiceDetail />} />,
               <Route key={`${code}-gallery`}    path={at("/gallery")}             element={<Navigate to={at("/about")} replace />} />,
               <Route key={`${code}-booking`}    path={at("/booking")}             element={<Booking />} />,
@@ -123,18 +120,12 @@ const AppShell = () => {
       <Footer />
 
       {/* Modern Floating Action Hub */}
-      <FloatingActionHub onOpenBooking={() => openBooking()} />
+      <FloatingActionHub />
 
     </div>
   );
 };
 
-/* The provider wraps the shell rather than the other way round, because the
-   shell reads the booking modal it would otherwise be providing. */
-const App = () => (
-  <BookingProvider>
-    <AppShell />
-  </BookingProvider>
-);
+const App = () => <AppShell />;
 
 export default App;

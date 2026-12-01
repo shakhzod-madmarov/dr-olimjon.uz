@@ -1,8 +1,6 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { assets } from "../assets/assets";
 import { useLanguage, useLocalizedPath } from "../context/LanguageContext";
-import { useBooking } from "../context/BookingContext";
 import { PRIMARY_CLINIC } from "../constants/clinics";
 import { PAGE_SEO, PAGE_KEYWORDS } from "../constants/seo";
 import Seo from "../components/Seo";
@@ -16,29 +14,14 @@ import {
   IconLocationPin,
   IconYandex,
   IconGoogle,
+  IconShieldCheck,
 } from "../components/MedicalIcons";
 
 const Contact = () => {
   const { lang } = useLanguage();
   const to = useLocalizedPath();
-  const { openBooking } = useBooking();
   const c = PRIMARY_CLINIC;
   const seo = PAGE_SEO.contact[lang] || PAGE_SEO.contact.uz;
-
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("+998 ");
-  const [message, setMessage] = useState("");
-
-  const handleQuickSend = (e) => {
-    e.preventDefault();
-    if (!name.trim() || phone.trim().length < 7) return;
-
-    openBooking({
-      name,
-      phone,
-      note: message,
-    });
-  };
 
   const breadcrumbs = [
     {
@@ -93,15 +76,15 @@ const Contact = () => {
         </h1>
         <p className="text-sm sm:text-base md:text-lg text-slate-700 leading-relaxed">
           {lang === "uz"
-            ? "Dr. Olimjon Murzajanov qabuliga telefon, Telegram, Instagram yoki onlayn shakl orqali yozilishingiz mumkin."
+            ? "Dr. Olimjon Murzajanov qabuliga telefon, Telegram, Instagram yoki onlayn qabul sahifasi orqali navbatsiz yozilishingiz mumkin."
             : lang === "ru"
-            ? "Свяжитесь с нами по телефону, в Telegram, Instagram или оставьте заявку онлайн."
-            : "Reach Dr. Olimjon Murzajanov by phone, Telegram, Instagram, or our online request form."}
+            ? "Свяжитесь с Д-ром Олимжоном Мурзажановым по телефону, в Telegram, Instagram или выберите удобное время на странице записи."
+            : "Reach Dr. Olimjon Murzajanov by phone, Telegram, Instagram, or book your visit online."}
         </p>
       </div>
 
-      {/* Contact Cards + Form Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+      {/* Contact Channels + Clinic Location & Booking CTA Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
         {/* Left Contact Channels (6 cols) */}
         <div className="lg:col-span-6 space-y-3.5 sm:space-y-4">
           {/* Phone Card */}
@@ -230,10 +213,13 @@ const Contact = () => {
               </a>
             </div>
           </div>
+        </div>
 
+        {/* Right Treatment Operatory & Direct Booking Redirect (6 cols) */}
+        <div className="lg:col-span-6 space-y-4 sm:space-y-5">
           {/* Real Treatment Room Card */}
-          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#d5e0ec] shadow-luxury overflow-hidden">
-            <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-slate-100 mb-3 border border-slate-200">
+          <div className="bg-white rounded-2xl p-4 sm:p-6 border border-[#d5e0ec] shadow-luxury overflow-hidden space-y-3">
+            <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
               <img
                 src={assets.clinic_working_room_wide}
                 alt="Dr. Olimjon Murzajanov stomatologiya xonasi"
@@ -247,132 +233,66 @@ const Contact = () => {
                 {lang === "uz" ? "Qabul Xonasi" : lang === "ru" ? "Лечебный Кабинет" : "Treatment Operatory"}
               </div>
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
               {lang === "uz"
-                ? "Sevdo Denta klinikasining zamonaviy, steril va qulay xonasida 100% og'riqsiz davolanish."
+                ? "Sevdo Denta klinikasining zamonaviy, steril va qulay xonasida 100% og'riqsiz davolanish. Andijon shahri va tumanlardan (Asaka, Shahrixon, Xo'jaobod, Oltinko'l, Marhamat, Qo'rg'ontepa) keluvchi bemorlar qulay avtoturargohdan foydalanishlari mumkin."
                 : lang === "ru"
-                ? "Современный, комфортный и полностью стерильный кабинет в клинике Sevdo Denta."
-                : "Modern, sterile, and comfortable dental operatory at Sevdo Denta clinic."}
+                ? "Современный, комфортный и полностью стерильный кабинет в клинике Sevdo Denta (Эски Шахар). Удобная парковка для пациентов из Андижана и всех районов области."
+                : "Modern, sterile, and comfortable dental operatory at Sevdo Denta clinic in Old City Andijan with free parking."}
             </p>
           </div>
-        </div>
 
-        {/* Right Quick Message Form (6 cols) */}
-        <div className="lg:col-span-6 bg-white rounded-2xl p-4 sm:p-8 border border-[#d5e0ec] shadow-luxury">
-          <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#285983]">
-            {lang === "uz"
-              ? "Tezkor So'rov"
-              : lang === "ru"
-              ? "Быстрое Обращение"
-              : "Quick Inquiry"}
-          </span>
-          <h2 className="font-serif-classic text-xl sm:text-2xl md:text-3xl font-bold text-[#132e53] mt-1">
-            {lang === "uz"
-              ? "Dr. Olimjonga Savol Yoki Qabul So'rovi Yuborish"
-              : lang === "ru"
-              ? "Задать Вопрос или Записаться на Консультацию"
-              : "Send a Question or Consultation Request"}
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1 mb-5 sm:mb-6">
-            {lang === "uz"
-              ? "Ma'lumotlaringizni qoldiring — keyingi oynada o'zingizga qulay bo'sh vaqtni tanlaysiz."
-              : lang === "ru"
-              ? "Оставьте контакты — на следующем шаге вы сможете выбрать удобное свободное время."
-              : "Leave your details — on the next step you'll pick a free time that suits you."}
-          </p>
-
-          <form onSubmit={handleQuickSend} className="space-y-4">
-            <div>
-              <label
-                htmlFor="contact-name"
-                className="block text-xs font-bold text-[#132e53] mb-1.5"
-              >
-                {lang === "uz" ? "Ismingiz *" : lang === "ru" ? "Ваше имя *" : "Your Name *"}
-              </label>
-              <input
-                id="contact-name"
-                name="name"
-                autoComplete="name"
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder={
-                  lang === "uz"
-                    ? "Ismingizni kiriting"
+          {/* Direct Booking Redirect Card */}
+          <div className="rounded-2xl bg-[#132e53] text-white p-5 sm:p-7 border border-[#285983]/40 shadow-luxury space-y-4">
+            <div className="space-y-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#9cb8d4]">
+                <IconShieldCheck className="w-4 h-4 text-[#9cb8d4]" />
+                <span>
+                  {lang === "uz"
+                    ? "Onlayn Qabul · FuTib Stomatolog"
                     : lang === "ru"
-                    ? "Введите ваше имя"
-                    : "Enter your name"
-                }
-                className="w-full px-4 py-3 rounded-xl bg-[#f7f9fc] border border-[#d5e0ec] text-base sm:text-sm focus:outline-none focus:border-[#132e53] focus:bg-white"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="contact-phone"
-                className="block text-xs font-bold text-[#132e53] mb-1.5"
-              >
-                {lang === "uz"
-                  ? "Telefon raqamingiz *"
-                  : lang === "ru"
-                  ? "Номер телефона *"
-                  : "Phone Number *"}
-              </label>
-              <input
-                id="contact-phone"
-                name="tel"
-                autoComplete="tel"
-                type="tel"
-                required
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-[#f7f9fc] border border-[#d5e0ec] text-base sm:text-sm focus:outline-none focus:border-[#132e53] focus:bg-white"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="contact-message"
-                className="block text-xs font-bold text-[#132e53] mb-1.5"
-              >
-                {lang === "uz"
-                  ? "Savolingiz yoki murojaat mazmuni"
-                  : lang === "ru"
-                  ? "Ваш вопрос или комментарий"
-                  : "Your Question or Message"}
-              </label>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows={4}
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder={
-                  lang === "uz"
-                    ? "Masalan: tish davolash, karonka yoki implantatsiya bo'yicha maslahat olmoqchiman..."
-                    : lang === "ru"
-                    ? "Например: хочу записаться на осмотр и узнать о циркониевых коронках..."
-                    : "e.g., I would like to schedule a checkup and ask about zirconia crowns..."
-                }
-                className="w-full px-4 py-3 rounded-xl bg-[#f7f9fc] border border-[#d5e0ec] text-base sm:text-sm focus:outline-none focus:border-[#132e53] focus:bg-white"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="w-full py-3.5 rounded-xl bg-[#132e53] hover:bg-[#285983] text-white font-semibold text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
-            >
-              <span>
-                {lang === "uz"
-                  ? "Bo'sh vaqtni tanlash"
-                  : lang === "ru"
-                  ? "Выбрать свободное время"
-                  : "Choose a free time"}
+                    ? "Онлайн Запись · FuTib Stomatolog"
+                    : "Online Booking · FuTib Stomatolog"}
+                </span>
               </span>
-              <span>→</span>
-            </button>
-          </form>
+              <h2 className="font-serif-classic text-xl sm:text-2xl font-bold text-white">
+                {lang === "uz"
+                  ? "Bo'sh Kun va Qabul Vaqtini Tanlang"
+                  : lang === "ru"
+                  ? "Выберите Удобную Дату и Время Приёма"
+                  : "Pick Your Preferred Date & Time"}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                {lang === "uz"
+                  ? "Navbat kutmasdan Dr. Olimjon Murzajanov qabuliga to'g'ridan-to'g'ri yoziling — kun va soatni tanlaganingizdan so'ng Telegram eslatma ham faollashadi."
+                  : lang === "ru"
+                  ? "Запишитесь без очередей напрямую в календарь Д-ра Олимжона Мурзажанова — с мгновенным подтверждением и напоминанием в Telegram."
+                  : "Reserve an exact 30-minute time slot directly in Dr. Olimjon Murzajanov's FuTib schedule with instant Telegram reminder support."}
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <Link
+                to={to("/booking")}
+                className="flex-1 py-3.5 px-5 rounded-xl bg-white text-[#132e53] hover:bg-[#f2f6fa] font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 text-center"
+              >
+                <span>
+                  {lang === "uz"
+                    ? "Qabulga Yozilishga O'tish →"
+                    : lang === "ru"
+                    ? "Перейти к Записи на Приём →"
+                    : "Go to Appointment Booking →"}
+                </span>
+              </Link>
+              <a
+                href={`tel:${c.phoneRaw}`}
+                className="py-3.5 px-5 rounded-xl bg-[#285983] hover:bg-[#326c9c] text-white font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2"
+              >
+                <IconPhone className="w-4 h-4 text-white" />
+                <span>{c.phone}</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
 

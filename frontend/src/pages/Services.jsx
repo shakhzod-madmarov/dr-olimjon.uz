@@ -5,8 +5,6 @@ import { PAGE_SEO, PAGE_KEYWORDS } from "../constants/seo";
 import { SERVICES_CATALOG } from "../constants/servicesCatalog";
 import Seo from "../components/Seo";
 import { buildServicesCatalogSchema } from "../utils/structuredData";
-import Interactive3DCostCalculator from "../components/Interactive3DCostCalculator";
-import SmileAssessmentWizard from "../components/SmileAssessmentWizard";
 import PatientCareGuides from "../components/PatientCareGuides";
 import {
   IconCheckCircle,
@@ -164,11 +162,112 @@ const Services = () => {
         ))}
       </div>
 
-      {/* Interactive Treatment Blueprint & Booking */}
-      <Interactive3DCostCalculator />
+      {/* Certified Dental Materials Matrix (Direct Links to Booking — Zero Form Clutter) */}
+      <section className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 border border-[#d5e0ec] shadow-sm space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#e2eaf2] pb-4">
+          <div className="space-y-1">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#285983]">
+              {lang === "uz" ? "Sertifikatlangan Materiallar Standarti" : lang === "ru" ? "Стандарты Материалов" : "Certified Material Standards"}
+            </p>
+            <h2 className="font-serif-classic text-xl sm:text-2xl font-bold text-[#132e53]">
+              {lang === "uz"
+                ? "Plomba, Karonka va Implant Materiallari"
+                : lang === "ru"
+                ? "Оригинальные Пломбы, Коронки и Импланты"
+                : "Original Filling, Crown & Implant Systems"}
+            </h2>
+          </div>
+          <Link
+            to={to("/booking")}
+            className="text-xs sm:text-sm font-bold text-[#285983] hover:text-[#132e53] hover:underline shrink-0"
+          >
+            {lang === "uz" ? "Onlayn vaqt tanlash →" : lang === "ru" ? "Выбрать время приёма →" : "Book a visit →"}
+          </Link>
+        </div>
 
-      {/* Interactive Smile Diagnostic Wizard */}
-      <SmileAssessmentWizard />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <div className="p-4 rounded-2xl bg-[#f8fafc] border border-[#d5e0ec] flex flex-col justify-between space-y-3">
+            <div className="space-y-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#285983]">
+                {lang === "uz" ? "Terapevtik Plombalar" : lang === "ru" ? "Фотополимерные Пломбы" : "Nano-Composite Fillings"}
+              </span>
+              <h3 className="text-base font-bold text-[#132e53]">
+                {lang === "uz"
+                  ? "Germaniya, Yaponiya, Koreya, Rossiya"
+                  : lang === "ru"
+                  ? "Германия, Япония, Корея, Россия"
+                  : "Germany, Japan, Korea & Russia"}
+              </h3>
+              <ul className="text-xs sm:text-sm text-slate-700 space-y-1.5">
+                <li>• <strong>3M™ Filtek & Charisma</strong> ({lang === "uz" ? "Germaniya" : lang === "ru" ? "Германия" : "Germany"})</li>
+                <li>• <strong>Estelite & GC Gradia</strong> ({lang === "uz" ? "Yaponiya" : lang === "ru" ? "Япония" : "Japan"})</li>
+                <li>• <strong>DenFil & DiaDent</strong> ({lang === "uz" ? "Janubiy Koreya" : lang === "ru" ? "Южная Корея" : "South Korea"})</li>
+                <li>• <strong>VladMiVa Estelight</strong> ({lang === "uz" ? "Rossiya" : lang === "ru" ? "Россия" : "Russia"})</li>
+              </ul>
+            </div>
+            <Link
+              to={`${to("/booking")}?service=tish-davolash`}
+              className="text-xs font-bold text-[#132e53] hover:text-[#285983] pt-2 border-t border-[#e2eaf2] inline-block"
+            >
+              {lang === "uz" ? "Plomba / davolashga yozilish →" : lang === "ru" ? "Записаться на лечение →" : "Book cavity / pain care →"}
+            </Link>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#f8fafc] border border-[#d5e0ec] flex flex-col justify-between space-y-3">
+            <div className="space-y-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#285983]">
+                {lang === "uz" ? "Ortopedik Karonkalar & Vinirlar" : lang === "ru" ? "Коронки и Виниры" : "Crowns & Veneers"}
+              </span>
+              <h3 className="text-base font-bold text-[#132e53]">
+                {lang === "uz"
+                  ? "Germaniya, Avstraliya, Xitoy, E-max"
+                  : lang === "ru"
+                  ? "Германия, Австралия, Китай, E-max"
+                  : "Germany, Australia, China & E-max"}
+              </h3>
+              <ul className="text-xs sm:text-sm text-slate-700 space-y-1.5">
+                <li>• <strong>Monolit Tsirkoniy CAD/CAM</strong> ({lang === "uz" ? "Germaniya" : lang === "ru" ? "Германия" : "Germany"})</li>
+                <li>• <strong>Premium Keramika / Tsirkon</strong> ({lang === "uz" ? "Avstraliya" : lang === "ru" ? "Австралия" : "Australia"})</li>
+                <li>• <strong>Ivoclar Vivadent E-max</strong> ({lang === "uz" ? "Shveysariya" : lang === "ru" ? "Швейцария" : "Switzerland"})</li>
+                <li>• <strong>Hamyonbop Tsirkoniy</strong> ({lang === "uz" ? "Xitoy" : lang === "ru" ? "Китай" : "China"})</li>
+              </ul>
+            </div>
+            <Link
+              to={`${to("/booking")}?service=ortopediya`}
+              className="text-xs font-bold text-[#132e53] hover:text-[#285983] pt-2 border-t border-[#e2eaf2] inline-block"
+            >
+              {lang === "uz" ? "Tish qo'yishga yozilish →" : lang === "ru" ? "Записаться на коронки →" : "Book crowns / prosthetics →"}
+            </Link>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#f8fafc] border border-[#d5e0ec] flex flex-col justify-between space-y-3">
+            <div className="space-y-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#285983]">
+                {lang === "uz" ? "Implantatsiya & Oqartirish" : lang === "ru" ? "Импланты и Отбеливание" : "Implants & Whitening"}
+              </span>
+              <h3 className="text-base font-bold text-[#132e53]">
+                {lang === "uz"
+                  ? "Osstem, Straumann, ZOOM 4, AirFlow"
+                  : lang === "ru"
+                  ? "Osstem, Straumann, ZOOM 4, AirFlow"
+                  : "Osstem, Straumann, ZOOM 4 & AirFlow"}
+              </h3>
+              <ul className="text-xs sm:text-sm text-slate-700 space-y-1.5">
+                <li>• <strong>Osstem Implant AIC</strong> ({lang === "uz" ? "Janubiy Koreya" : lang === "ru" ? "Южная Корея" : "South Korea"})</li>
+                <li>• <strong>Straumann Premium</strong> ({lang === "uz" ? "Shveysariya" : lang === "ru" ? "Швейцария" : "Switzerland"})</li>
+                <li>• <strong>Philips ZOOM 4 WhiteSpeed</strong> ({lang === "uz" ? "AQSH" : lang === "ru" ? "США" : "USA"})</li>
+                <li>• <strong>AirFlow + Ultratovush</strong> ({lang === "uz" ? "Shveysariya" : lang === "ru" ? "Швейцария" : "Switzerland"})</li>
+              </ul>
+            </div>
+            <Link
+              to={`${to("/booking")}?service=implantatsiya`}
+              className="text-xs font-bold text-[#132e53] hover:text-[#285983] pt-2 border-t border-[#e2eaf2] inline-block"
+            >
+              {lang === "uz" ? "Implant konsultatsiyasiga yozilish →" : lang === "ru" ? "Записаться на имплантацию →" : "Book implant consult →"}
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Post-Treatment Care Instructions */}
       <PatientCareGuides />

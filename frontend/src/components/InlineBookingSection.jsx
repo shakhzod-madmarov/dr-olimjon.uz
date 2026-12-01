@@ -60,7 +60,7 @@ const formatDmy = (ymd) => {
 
 const TEXT = {
   uz: {
-    kicker: "Onlayn qabul · MedInson Stomatolog",
+    kicker: "Onlayn qabul · FuTib Stomatolog",
     heading: "Uchrashuv vaqtini tanlang",
     sub: "Bo'sh kun va soatni tanlab, Dr. Olimjon Murzajanov («Sevdo Denta» klinikasi) qabuliga navbatsiz yoziling.",
     defaultDaysLabel: "Dushanba - Shanba",
@@ -90,7 +90,7 @@ const TEXT = {
     successBadge: "Qabul so'rovi tasdiqlandi",
     successTitle: "Navbatingiz muvaffaqiyatli ro'yxatga olindi",
     successBody:
-      "So'rovingiz Dr. Olimjon Murzajanovning «Sevdo Denta» MedInson tizimiga yetkazildi.",
+      "So'rovingiz Dr. Olimjon Murzajanovning «Sevdo Denta» FuTib tizimiga yetkazildi.",
     summaryPatient: "Bemor",
     summaryPhone: "Telefon",
     summaryService: "Xizmat",
@@ -102,7 +102,7 @@ const TEXT = {
     newBooking: "Yangi vaqt tanlash",
   },
   ru: {
-    kicker: "Онлайн запись · MedInson Stomatolog",
+    kicker: "Онлайн запись · FuTib Stomatolog",
     heading: "Выберите время приёма",
     sub: "Выберите свободный день и время для записи к Д-ру Олимжону Мурзажанову (клиника «Sevdo Denta»).",
     defaultDaysLabel: "Понедельник - Суббота",
@@ -130,7 +130,7 @@ const TEXT = {
     failed: "Не удалось отправить запрос. Пожалуйста, позвоните нам.",
     orCall: "Телефон клиники:",
     successBadge: "Заявка отправлена",
-    successTitle: "Ваша запись принята в MedInson",
+    successTitle: "Ваша запись принята в FuTib",
     successBody:
       "Ваш запрос передан в календарь Д-ра Олимжона Мурзажанова (клиника «Sevdo Denta»).",
     summaryPatient: "Пациент",
@@ -144,7 +144,7 @@ const TEXT = {
     newBooking: "Выбрать другое время",
   },
   en: {
-    kicker: "Online Booking · MedInson Stomatolog",
+    kicker: "Online Booking · FuTib Stomatolog",
     heading: "Select an Appointment Time",
     sub: "Choose an available date and time slot with Dr. Olimjon Murzajanov at «Sevdo Denta» Clinic.",
     defaultDaysLabel: "Monday - Saturday",
@@ -174,7 +174,7 @@ const TEXT = {
     successBadge: "Booking Confirmed",
     successTitle: "Your Appointment Request is Registered",
     successBody:
-      "Your request has been delivered to Dr. Olimjon Murzajanov's MedInson calendar at «Sevdo Denta».",
+      "Your request has been delivered to Dr. Olimjon Murzajanov's FuTib calendar at «Sevdo Denta».",
     summaryPatient: "Patient",
     summaryPhone: "Phone",
     summaryService: "Service",
@@ -255,8 +255,12 @@ const InlineBookingSection = ({
       if (detail.phone) setPhone(formatUzPhone(detail.phone));
       if (detail.note) setNote(detail.note);
     };
+    window.addEventListener("futib-prefill-booking", onPrefill);
     window.addEventListener("medinson-prefill-booking", onPrefill);
-    return () => window.removeEventListener("medinson-prefill-booking", onPrefill);
+    return () => {
+      window.removeEventListener("futib-prefill-booking", onPrefill);
+      window.removeEventListener("medinson-prefill-booking", onPrefill);
+    };
   }, []);
 
   const loadAvailability = useCallback(() => {
@@ -309,7 +313,7 @@ const InlineBookingSection = ({
   const clinicAddress =
     liveMeta?.clinic?.address ||
     liveMeta?.dentist?.address ||
-    "Andijon sh., Eski Shahar (Old City), 1-qavat";
+    "Andijon sh., Eski Shahar (Old City), Abdurauf Fitrat 243A";
 
   const dynamicWorkingHours = useMemo(() => {
     const start = liveMeta?.dentist?.workingHours?.start || "08:00";
