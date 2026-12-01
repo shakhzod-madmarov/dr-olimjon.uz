@@ -5,6 +5,7 @@ import { useLanguage, useLocalizedPath } from "../context/LanguageContext";
 import { PRIMARY_CLINIC } from "../constants/clinics";
 import { DOCTOR_INFO, getExperienceBadge, getExperienceText } from "../constants/doctor";
 import { fetchDentistAvailability } from "../lib/medinsonBooking";
+import { getA11yLabels } from "../constants/a11yLabels";
 import {
   IconShieldCheck,
   IconAward,
@@ -13,14 +14,17 @@ import {
   IconPhone,
   IconTelegram,
   IconInstagram,
-  IconGoogle,
   IconYandex,
 } from "./MedicalIcons";
 
 const Footer = () => {
   const { lang } = useLanguage();
   const to = useLocalizedPath();
+  const a11y = getA11yLabels(lang);
   const [workingHours, setWorkingHours] = useState({ start: "08:00", end: "18:00" });
+
+  const yandexFooterEmbedUrl =
+    "https://yandex.uz/map-widget/v1/?ll=72.347208%2C40.785762&pt=72.347208,40.785762,pm2blm&z=16";
 
   useEffect(() => {
     let active = true;
@@ -63,11 +67,11 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-[#0f2442] text-slate-300 pt-14 pb-10 border-t border-[#285983]/30 mt-16">
+    <footer className="bg-[#0f2442] text-slate-300 pt-14 pb-24 sm:pb-14 border-t border-[#285983]/30 mt-16">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         {/* Top Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-white/10">
-          {/* Column 1: Brand & Bio (4 cols) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-10 border-b border-white/10">
+          {/* Column 1: Brand, Clinical Bio & Direct Channels (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
             <Link
               to={to("/")}
@@ -85,7 +89,7 @@ const Footer = () => {
                 : `Modern painless dentistry, prosthodontics, and implantology at «Sevdo Denta» Clinic in Andijan Old City. Dr. Olimjon Murzajanov — ${getExperienceText("en")} and 1,000+ satisfied patients.`}
             </p>
 
-            <div className="flex flex-wrap gap-2 pt-1">
+            <div className="flex flex-wrap gap-2 pt-0.5">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-md bg-white/10 text-white border border-white/15">
                 <IconShieldCheck className="w-3.5 h-3.5 text-[#9cb8d4]" />
                 <span>
@@ -97,6 +101,27 @@ const Footer = () => {
                 <span>{getExperienceBadge(lang)}</span>
               </span>
             </div>
+
+            <div className="pt-2 flex flex-wrap gap-2">
+              <a
+                href={DOCTOR_INFO.telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-[#285983] text-xs font-semibold text-white border border-white/15 transition-colors"
+              >
+                <IconTelegram className="w-3.5 h-3.5 text-white" />
+                <span>Telegram</span>
+              </a>
+              <a
+                href={DOCTOR_INFO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-[#285983] text-xs font-semibold text-white border border-white/15 transition-colors"
+              >
+                <IconInstagram className="w-3.5 h-3.5 text-white" />
+                <span>Instagram</span>
+              </a>
+            </div>
           </div>
 
           {/* Column 2: Quick Navigation (2 cols) */}
@@ -104,12 +129,12 @@ const Footer = () => {
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9cb8d4]">
               {lang === "uz" ? "Sahifalar" : lang === "ru" ? "Навигация" : "Navigation"}
             </p>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2 text-sm">
               {quickLinks.map((item) => (
                 <li key={item.path}>
                   <Link
                     to={to(item.path)}
-                    className="text-slate-300/85 hover:text-white transition-colors inline-block py-0.5 sm:py-1"
+                    className="text-slate-300/85 hover:text-white transition-colors inline-block py-0.5"
                   >
                     {item.label[lang]}
                   </Link>
@@ -123,12 +148,12 @@ const Footer = () => {
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9cb8d4]">
               {lang === "uz" ? "Asosiy Xizmatlar" : lang === "ru" ? "Основные Услуги" : "Core Specialties"}
             </p>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2 text-sm">
               {specialtyLinks.map((item) => (
                 <li key={item.path}>
                   <Link
                     to={to(item.path)}
-                    className="text-slate-300/85 hover:text-white transition-colors inline-block py-0.5 sm:py-1"
+                    className="text-slate-300/85 hover:text-white transition-colors inline-block py-0.5"
                   >
                     {item.label[lang]}
                   </Link>
@@ -137,22 +162,22 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Column 4: Contact & Clinic Info (3 cols) */}
+          {/* Column 4: Clinic Info + Interactive Yandex Location (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9cb8d4]">
-              {lang === "uz" ? "Manzil va Aloqa" : lang === "ru" ? "Адрес и Контакты" : "Clinic & Contact"}
+              {lang === "uz" ? "Manzil va Yandex Xarita" : lang === "ru" ? "Адрес и Яндекс Карта" : "Clinic & Yandex Location"}
             </p>
 
-            <div className="space-y-2.5 text-sm text-slate-200/90">
-              <p className="flex items-start gap-2.5">
+            <div className="space-y-2 text-xs sm:text-sm text-slate-200/90">
+              <p className="flex items-start gap-2">
                 <IconLocationPin className="w-4 h-4 text-[#9cb8d4] shrink-0 mt-0.5" />
-                <span>{PRIMARY_CLINIC.address[lang]}</span>
+                <span className="leading-snug">{PRIMARY_CLINIC.address[lang]}</span>
               </p>
-              <p className="flex items-start gap-2.5">
-                <IconClock className="w-4 h-4 text-[#9cb8d4] shrink-0 mt-0.5" />
+              <p className="flex items-center gap-2">
+                <IconClock className="w-4 h-4 text-[#9cb8d4] shrink-0" />
                 <span>{hoursDisplay}</span>
               </p>
-              <p className="flex items-center gap-2.5">
+              <p className="flex items-center gap-2">
                 <IconPhone className="w-4 h-4 text-[#9cb8d4] shrink-0" />
                 <a
                   href={DOCTOR_INFO.phoneHref}
@@ -163,49 +188,39 @@ const Footer = () => {
               </p>
             </div>
 
-            <div className="pt-2 flex flex-wrap gap-2">
-              <a
-                href={DOCTOR_INFO.telegramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-[#285983] text-xs font-semibold text-white border border-white/15 transition-colors"
-              >
-                <IconTelegram className="w-3.5 h-3.5 text-white" />
-                <span>Telegram</span>
-              </a>
-              <a
-                href={DOCTOR_INFO.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-[#285983] text-xs font-semibold text-white border border-white/15 transition-colors"
-              >
-                <IconInstagram className="w-3.5 h-3.5 text-white" />
-                <span>Instagram</span>
-              </a>
-              <a
-                href={PRIMARY_CLINIC.maps.yandex}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-[#285983] text-xs font-semibold text-white border border-white/15 transition-colors"
-              >
-                <IconYandex className="w-3.5 h-3.5" />
-                <span>Yandex Map</span>
-              </a>
-              <a
-                href={PRIMARY_CLINIC.maps.google}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-[#285983] text-xs font-semibold text-white border border-white/15 transition-colors"
-              >
-                <IconGoogle className="w-3.5 h-3.5" />
-                <span>Google Map</span>
-              </a>
+            {/* Compact Interactive Yandex Maps Embed */}
+            <div className="rounded-xl overflow-hidden border border-white/15 bg-slate-900/50 shadow-inner">
+              <iframe
+                title={a11y.mapIframe}
+                src={yandexFooterEmbedUrl}
+                width="100%"
+                height="136"
+                className="w-full h-[136px] border-0 block"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
             </div>
+
+            <a
+              href={PRIMARY_CLINIC.maps.yandex}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#132e53] hover:bg-[#eef3f8] text-xs font-bold transition-colors shadow-xs"
+            >
+              <IconYandex className="w-4 h-4 shrink-0" />
+              <span>
+                {lang === "uz"
+                  ? "Yandex Xaritada Ochish ↗"
+                  : lang === "ru"
+                  ? "Открыть в Яндекс Картах ↗"
+                  : "Open in Yandex Maps ↗"}
+              </span>
+            </a>
           </div>
         </div>
 
-        {/* Bottom Copyright Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs sm:text-sm text-slate-400">
+        {/* Bottom Copyright Bar (with right clearance for fixed FloatingActionHub button) */}
+        <div className="pt-6 sm:pr-56 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400">
           <p className="text-center sm:text-left">
             © {new Date().getFullYear()} Dr. Olimjon Murzajanov (dentist-olimjon.uz).{" "}
             {lang === "uz"
@@ -214,7 +229,7 @@ const Footer = () => {
               ? "Все права защищены."
               : "All rights reserved."}
           </p>
-          <div className="flex items-center gap-3 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 text-xs text-slate-400">
             <a
               href="/sitemap.xml"
               className="hover:text-white transition-colors"
@@ -230,14 +245,9 @@ const Footer = () => {
             >
               AI Knowledge
             </a>
+            <span aria-hidden="true" className="text-slate-600">·</span>
+            <span className="text-slate-300">«Sevdo Denta»</span>
           </div>
-          <p className="text-center sm:text-right text-slate-400">
-            {lang === "uz"
-              ? "Andijon shahri · «Sevdo Denta» Stomatologiya Klinikasi"
-              : lang === "ru"
-              ? "г. Андижан · Стоматологическая клиника «Sevdo Denta»"
-              : "Andijan · «Sevdo Denta» Dental Clinic"}
-          </p>
         </div>
       </div>
     </footer>
