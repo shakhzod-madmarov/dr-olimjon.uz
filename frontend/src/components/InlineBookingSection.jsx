@@ -10,6 +10,7 @@ import {
   IconLocationPin as IconMapPin,
 } from "./MedicalIcons";
 import { DOCTOR_INFO } from "../constants/doctor";
+import SaveContactButton from "./SaveContactButton";
 import {
   fetchDentistAvailability,
   submitDentistBooking,
@@ -542,6 +543,8 @@ const InlineBookingSection = ({
               </a>
             </div>
           )}
+
+          <SaveContactButton variant="card" detailed className="w-full" />
 
           <button
             type="button"

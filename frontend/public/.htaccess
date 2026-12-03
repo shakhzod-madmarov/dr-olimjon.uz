@@ -67,6 +67,7 @@ RewriteRule ^(.*)$ https://dentist-olimjon.uz/$1 [R=301,L]
   AddType application/manifest+json .webmanifest
   AddType application/json .json
   AddType font/woff2 .woff2
+  AddType text/vcard .vcf
 </IfModule>
 
 # ── SPA Fallback (React Router) ──────────────────────────────

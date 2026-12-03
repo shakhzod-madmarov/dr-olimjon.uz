@@ -5,6 +5,7 @@ import { PAGE_SEO, PAGE_KEYWORDS } from "../constants/seo";
 import Seo from "../components/Seo";
 import { buildContactPageSchema } from "../utils/structuredData";
 import ClinicLocationMap from "../components/ClinicLocationMap";
+import SaveContactButton from "../components/SaveContactButton";
 import {
   IconPhone,
   IconTelegram,
@@ -104,13 +105,16 @@ const Contact = () => {
               <p className="text-xs text-slate-600 font-medium mt-1.5">{c.hours[lang]}</p>
             </div>
           </div>
-          <a
-            href={`tel:${c.phoneRaw}`}
-            className="w-full py-3 px-5 rounded-xl bg-[#132e53] hover:bg-[#285983] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
-          >
-            <IconPhone className="w-4 h-4 text-white" />
-            <span>{lang === "uz" ? "Qo'ng'iroq" : lang === "ru" ? "Позвонить" : "Call Now"}</span>
-          </a>
+          <div className="space-y-2">
+            <a
+              href={`tel:${c.phoneRaw}`}
+              className="w-full py-3 px-5 rounded-xl bg-[#132e53] hover:bg-[#285983] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
+            >
+              <IconPhone className="w-4 h-4 text-white" />
+              <span>{lang === "uz" ? "Qo'ng'iroq" : lang === "ru" ? "Позвонить" : "Call Now"}</span>
+            </a>
+            <SaveContactButton variant="secondary" />
+          </div>
         </div>
 
         {/* Telegram Card */}

@@ -4,6 +4,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { PRIMARY_CLINIC } from "../constants/clinics";
 import { reachYmGoal } from "../utils/analytics";
 import { IconTelegram, IconInstagram, IconYandex, IconPhone } from "./MedicalIcons";
+import SaveContactButton from "./SaveContactButton";
 import { getA11yLabels } from "../constants/a11yLabels";
 
 const FloatingActionHub = () => {
@@ -91,6 +92,8 @@ const FloatingActionHub = () => {
                   : "Yandex Maps Directions"}
               </span>
             </a>
+
+            <SaveContactButton variant="floating" showHint={false} />
 
             <a
               href={`tel:${PRIMARY_CLINIC.phoneRaw}`}
